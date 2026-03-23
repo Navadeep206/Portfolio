@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Tilt } from 'react-tilt';
+import Tilt from 'react-parallax-tilt';
 import { Github, ExternalLink, Calendar } from 'lucide-react';
 
 const projects = [
@@ -44,7 +44,12 @@ const ProjectCard = ({ project, index }) => {
     >
       {/* Containerized in flex to stretch heights absolutely evenly */}
       <Tilt
-        options={{ max: 5, scale: 1.01, speed: 600, perspective: 2000 }}
+        tiltMaxAngleX={5}
+        tiltMaxAngleY={5}
+        scale={1.01}
+        transitionSpeed={600}
+        perspective={2000}
+        glareEnable={false}
         className="bg-[#030305]/60 backdrop-blur-md border border-white/5 rounded-2xl w-full flex flex-col group hover:border-neon-blue/30 hover:shadow-[0_0_30px_rgba(0,229,255,0.15)] transition-all duration-300 overflow-hidden relative"
       >
         {/* Accent Bar */}
