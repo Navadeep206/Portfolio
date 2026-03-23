@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00E5FF; /* Electric Cyan */
+  --color-neon-purple: #B000FF; /* Deep Neon Purple */
+  --color-muted-cyan: #7000FF; /* Vibrant Violet */
+  --color-dark-bg: #030305; /* Pitch dark void */
+  --color-off-white: #e2e8f0; /* Crisp slate-200 */
+  --color-white: #ffffff; /* Pure white */
+  --color-dark-surface: rgba(255, 255, 255, 0.02); /* Ultra-subtle glass */
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-off-white);
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-purple);
+}
+
+/* Elegant Soft Glassmorphism */
+.glass {
+  background: rgba(3, 3, 5, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
