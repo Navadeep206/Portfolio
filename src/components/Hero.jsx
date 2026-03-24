@@ -86,7 +86,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
-            className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto"
+            className="flex flex-col sm:flex-row flex-wrap gap-4 w-full sm:w-auto lg:max-w-xl"
           >
             <MagneticButton className="w-full sm:w-auto">
               <Link to="projects" smooth={true} duration={800} className="cursor-magnetic block">
@@ -97,8 +97,16 @@ const Hero = () => {
             </MagneticButton>
             
             <MagneticButton className="w-full sm:w-auto">
-              <Link to="contact" smooth={true} duration={900} className="cursor-magnetic block tracking-wide">
+              <a href="/CV1_12310791.pdf" download="Navadeep_Guduru_CV.pdf" className="cursor-magnetic block tracking-wide">
                 <button className="w-full px-8 py-4 rounded-xl glass text-off-white font-semibold border border-neon-purple/30 hover:bg-neon-purple/10 hover:border-neon-purple/60 transition-all duration-300 shadow-[0_0_15px_rgba(176,0,255,0.1)] hover:shadow-[0_0_25px_rgba(176,0,255,0.4)] flex items-center justify-center gap-2 group">
+                  Download CV <Download size={20} className="group-hover:-translate-y-1 group-hover:text-neon-cyan transition-all" />
+                </button>
+              </a>
+            </MagneticButton>
+            
+            <MagneticButton className="w-full sm:w-auto">
+              <Link to="contact" smooth={true} duration={900} className="cursor-magnetic block tracking-wide">
+                <button className="w-full px-8 py-4 rounded-xl glass text-off-white font-semibold border border-white/10 hover:bg-white/5 hover:border-white/30 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2 group">
                   Contact Me
                 </button>
               </Link>

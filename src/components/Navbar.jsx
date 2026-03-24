@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', to: 'home' },
@@ -41,7 +41,7 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex space-x-10">
+        <div className="hidden md:flex items-center space-x-10">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -56,6 +56,13 @@ const Navbar = () => {
               <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neon-blue shadow-[0_0_8px_rgba(0,229,255,0.8)] transition-all duration-300 group-hover:w-full"></span>
             </Link>
           ))}
+          <a
+            href="/CV1_12310791.pdf"
+            download="Navadeep_Guduru_CV.pdf"
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-neon-blue/30 text-neon-blue text-sm font-semibold tracking-wide hover:bg-neon-blue/10 hover:border-neon-blue/60 hover:shadow-[0_0_15px_rgba(0,229,255,0.3)] transition-all duration-300 group"
+          >
+            <Download size={16} className="group-hover:-translate-y-0.5 transition-transform" /> CV
+          </a>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -89,6 +96,14 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
+              <a
+                href="/CV1_12310791.pdf"
+                download="Navadeep_Guduru_CV.pdf"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-2 px-6 py-2.5 rounded-full border border-neon-blue/30 text-neon-blue text-lg font-medium tracking-wide hover:bg-neon-blue/10 hover:border-neon-blue/60 hover:shadow-[0_0_15px_rgba(0,229,255,0.3)] transition-all duration-300"
+              >
+                <Download size={20} /> Download CV
+              </a>
             </div>
           </motion.div>
         )}
